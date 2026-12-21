@@ -8,8 +8,11 @@ const path=require('node:path');
     for(const square of [false,true]){
       await page.goto(pathToFileURL(path.resolve('preview.html')).href + (square?'?size=1#square':''));
       await page.evaluate(async()=>{await document.fonts.ready;await document.querySelector('img').decode()});
-      const filename='assets/share-'+(square?'square':'cover')+'-v1.jpg';
-      await page.locator('main').screenshot({path:filename,type:'jpeg',quality:87});
+      const filename='assets/share-'+(square?'square':'cover')+'-v2.jpg';
+      await page.locator('main').screenshot({path:filename,type:'jpeg',quality:square?78:79});
     }
+    await page.goto(pathToFileURL(path.resolve('preview.html')).href+'?size=180#icon');
+    await page.locator('img').evaluate(i=>i.decode());
+    await page.locator('main').screenshot({path:'assets/apple-touch-icon-v2.png'});
   } finally {await browser.close()}
 })().catch(err=>{console.error(err);process.exitCode=1})

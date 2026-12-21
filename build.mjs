@@ -53,7 +53,7 @@ const css = text('style.css')
   .replace(/<\/style/gi, '<\\/style');
 const licenses = ['fflate', 'lucide'].map(name => text('vendor/LICENSE-' + name + '.txt')).join('\n\n');
 // The header already contains the data URI of the logo.
-const data = JSON.stringify(Object.fromEntries(Object.entries(files).filter(([key])=>key!=='assets/houde.webp'))).replaceAll('<', '\\u003c');
+const data = JSON.stringify(Object.fromEntries(Object.entries(files).filter(([key])=>key!=='assets/houde.webp' && !key.includes('apple-touch-icon-')))).replaceAll('<', '\\u003c');
 const html = text('index.html')
   .replace(/(src|href)=(['"])(?:\.\/)?((?:assets|downloads)\/[^'"]+)\2/gi,
     (_, attr, quote, name) => attr + '=' + quote + embedded(name) + quote)
@@ -63,7 +63,10 @@ const html = text('index.html')
     const source = text(name).replace(/<\/script/gi, '<\\/script');
     return '<script>\n' + source + '\n</script>';
   })
-  .replace('</head>', () => '<!--\n' + licenses + '\n-->\n<script>window.offlineFiles=' + data + ';</script>\n</head>');
+  .replace('</head>', () => '<!--\n' + licenses + '\n-->\n</head>')
+  .replace('</footer>', () => '</footer>\n<script>window.offlineFiles=' + data + ';</script>')
+  .replace(/(<link rel="(?:apple-touch-icon|icon)"[^>]+href=")https:[^"]+\/(assets\/apple-touch-icon-v\d+\.png)(")/g,
+    (tag,pre,name,end)=>web?tag:pre+embedded(name)+end);
 
 if (/<script\b[^>]*\bsrc=|<link\b[^>]*rel=["']stylesheet["']/i.test(html)) {
   throw new Error('仍有脚本或样式表未内联，请检查 index.html。');

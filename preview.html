@@ -16,6 +16,9 @@ small{position:absolute;left:26px;top:24px;font-size:18px;font-weight:bold;lette
 .square{width:630px}
 .square .photo{object-position:50% 50%;height:85%}
 .square small{font-size:16px;top:16px;left:16px}
+.icon{width:180px;height:180px}
+.icon .photo{object-fit:cover;object-position:50% 50%}
+.icon small,.icon p,.icon h1,.icon:after{display:none}
 </style>
 <main>
 <img class="photo" src="assets/relay-white.webp" alt="香江路校区迎面接力情境图">
@@ -23,5 +26,5 @@ small{position:absolute;left:26px;top:24px;font-size:18px;font-weight:bold;lette
 <h1>学科活动<span>方案</span></h1>
 <p>用运动会讲清八大要素</p>
 </main>
-<script>if(location.hash==="#square")document.querySelector("main").className="square"</script>
+<script>document.querySelector("main").className=location.hash.slice(1)</script>
 </html>

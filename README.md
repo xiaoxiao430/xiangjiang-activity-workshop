@@ -1,8 +1,8 @@
 # 香江路校区 · 如何写好一份学科活动方案
 
-[打开并转发互动课件](https://xiaoxiao430.github.io/xiangjiang-activity-workshop/?share=1)　[下载可编辑源码包](https://github.com/xiaoxiao430/xiangjiang-activity-workshop/archive/refs/heads/main.zip)
+[打开并转发互动课件](https://xiaoxiao430.github.io/xiangjiang-activity-workshop/?share=2)　[下载可编辑源码包](https://github.com/xiaoxiao430/xiangjiang-activity-workshop/archive/refs/heads/main.zip)
 
-点击课件右上角的纸飞机，可复制公开链接、保存封面，也可投屏展示二维码。浏览器支持系统分享时可直接选用。转发链接不含填写内容。若聊天软件没有显示缩略图，可以把封面和链接一起发送。
+在 Safari 打开上方课件，点击浏览器的分享按钮，选择微信。也可以点击课件右上角的纸飞机，复制公开链接、保存封面，也可投屏展示二维码。浏览器支持系统分享时可直接选用。转发链接不含填写内容。若聊天软件没有显示缩略图，可以把封面和链接一起发送。
 
 ## 交给 WorkBuddy 编辑
 
@@ -29,7 +29,7 @@
 
 如需更新已发布的版本，请先把修改提交到 main 分支。将 gh-pages 分支检出到相邻的 site 目录，回到源码目录执行 `node build.mjs ../site/index.html --web`，再提交并推送 site 目录中的更新。GitHub Pages 从 gh-pages 分支的根目录发布。
 
-若要换转发封面，先调整 `preview.html`，在装有微软雅黑、Chrome 和 Playwright 的环境中执行 `node preview.cjs`。也可以直接提供 1200×630 和 630×630 的两张 JPG。更新时递增 `preview.cjs` 和 `index.html` 中的图片文件名版本号，并同步更新这里的分享链接。重新部署后请从外部检查两张图片均能打开。
+若要换转发封面，先调整 `preview.html`，在装有微软雅黑、Chrome 和 Playwright 的环境中执行 `node preview.cjs`。也可以直接提供 1200×630 和 630×630 的两张 JPG，以及 180×180 的苹果设备 PNG 图标。更新时递增 `preview.cjs` 和 `index.html` 中的图片文件名版本号，并同步更新这里的分享链接。重新部署后请从外部检查两张图片均能打开。
 
 ## 培训安排
 
