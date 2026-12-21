@@ -78,7 +78,7 @@ function pair(n,t){
 }
 function purpose(){
  return sheet(pair(0,'“学会配合”，怎样才算做到？')+`<div class="split even purpose">
- ${photo('relay.webp','迎面接力练习 · AI 情境图')}
+ ${photo('relay-white.webp','迎面接力练习 · AI 情境图')}
  <div class="copy"><h4>目的 · 期待的改变</h4><h2>让学生对同伴负责</h2><p>接力时知道向谁接、交给谁。跳绳时能核对自己的次数，知道它怎样计入集体成绩。</p>
  <div class="goalText"><h4>目标 · 检录时能看见什么</h4><p>${options.goal?'本班两队共 <b>30 人</b>全部核名。至少 <b>27 人</b>第一次就能独立说清自己的交接或计数任务。':'如果只记录班级名次，能看出谁学会了配合吗？'}</p><button class="link" data-set="goal" data-v="${options.goal?0:1}">${options.goal?'收起示例':'看看目标怎么写'}${icon('ArrowRight')}</button></div></div></div>
  <div class="origin">${icon('BookOpen')}<p>第十一届秋季运动会规程列有 20×50 米迎面接力和 10×单人跳绳。以下用某班两队不重叠的 30 人作教学推演。</p>${action('rules','查看规程要点','', 'link')}</div>`)
@@ -86,7 +86,7 @@ function purpose(){
 function planning(){
  return sheet(pair(1,'接力队员的名单，交给谁？')+`<div class="split planScene"><div>
  ${rowlist([['班主任 · 定人','10 月 16 日 12 时前交大会报名表。班内另列接力棒次、跳绳次序和集合点。'],['竞赛组 · 定表','赛前核对场次和名单，确认队员没有时间冲突。把分站表交给检录组。'],['检录组 · 定去向','示例场次 09:40 到场，按表点名。缺人或身份不符先核实，确认后分两端带入。']])}</div>
- ${photo('checkin.webp','班级检录 · AI 情境图')}</div>`+takeaway('每个节点都追问一句，谁在什么时候，把什么交给下一位？'+action('roles','查看全会分工','Users','link')))
+ ${photo('checkin-white.webp','班级检录 · AI 情境图')}</div>`+takeaway('每个节点都追问一句，谁在什么时候，把什么交给下一位？'+action('roles','查看各组分工','Users','link')))
 }
 let leg=0;
 function relayArt(){
@@ -150,7 +150,7 @@ function timed(){
  $$('.resetTime').forEach(el=>{el.setAttribute('aria-label','重置计时');el.title='重置计时'});
 }
 function workshop(){
- return sheet(heading('现场演练 · 按备课组分组','写出本组下学期的第一稿',docLink(0,'空白模板','ghost mini'))+timerBar()+`<div class="split work"><div><h2>${timer.mode?'相邻两组交换方案':'每组先定一件想做的事'}</h2>${timer.mode?rowlist([['前 2 分钟','第一组只讲目标和流程，邻组提一个可能的风险。'],['再用 2 分钟','双方交换角色。说清谁来处理、学生去哪里。'],['最后 1 分钟','记录员写下建议，回到原方案调整。']]):rowlist([['0–3 分钟','锁定学生遇到的困难，写出可测量的目标。'],['3–11 分钟','填分工、排日期、走流程、核物资。'],['11–15 分钟','写两条预案，定评价标准和未达标的跟进办法。']])}</div>
+ return sheet(heading('现场演练 · 按备课组分组','写出本组下学期的第一稿',`<div class="btns">${action('share','扫码实操','ScanLine','btn mini')}${docLink(0,'空白模板','ghost mini')}</div>`)+timerBar()+`<div class="split work"><div><h2>${timer.mode?'相邻两组交换方案':'每组先定一件想做的事'}</h2>${timer.mode?rowlist([['前 2 分钟','第一组只讲目标和流程，邻组提一个可能的风险。'],['再用 2 分钟','双方交换角色。说清谁来处理、学生去哪里。'],['最后 1 分钟','记录员写下建议，回到原方案调整。']]):rowlist([['0–3 分钟','锁定学生遇到的困难，写出可测量的目标。'],['3–11 分钟','填分工、排日期、走流程、核物资。'],['11–15 分钟','写两条预案，定评价标准和未达标的跟进办法。']])}</div>
  <div class="draft"><h4>${icon('SquarePen')} 本组方案</h4><h2>${esc(draft.title.trim()||'未命名活动')}</h2><p>已填写 ${progressState().count} / 8 项 · ${localSave?'仅保存在本机':'请及时导出保存'}</p><div class="btns">${action('write',timer.mode?'记录互评':'填写方案','PenLine','btn')}${action('export','导出 Word','Download')}</div></div></div>`)
 }
 const verifyTests=[
@@ -241,7 +241,7 @@ function show(title,html,cls=''){
  dialog.scrollTop=0;
 }
 function showFiles(){
- show('培训资料',`<p>导图讲义可打印，其余三份 Word 材料可编辑。</p><div class="files"><a download="八要素导图与写法对照.pdf" href="${file('guide.pdf')}">${icon('Network')}<span>八要素导图与写法对照<small>PDF · 导图、迁移练习、写法对照与赛场示意</small></span>${icon('Download')}</a>${downloads.map(([name,k,v],i)=>`<a download="${k}.docx" href="${file(name)}">${icon('FileText')}<span>${k}<small>${v}</small></span>${icon('Download')}</a>`).join('')}</div>
+ show('培训资料',`<div class="shareRow"><p>导图讲义可打印，三份 Word 材料可编辑。</p>${action('share','扫码打开','ScanLine','ghost mini')}</div><div class="files"><a download="八要素导图与写法对照.pdf" href="${file('guide.pdf')}">${icon('Network')}<span>八要素导图与写法对照<small>PDF · 导图、迁移练习、写法对照与赛场示意</small></span>${icon('Download')}</a>${downloads.map(([name,k,v],i)=>`<a download="${k}.docx" href="${file(name)}">${icon('FileText')}<span>${k}<small>${v}</small></span>${icon('Download')}</a>`).join('')}</div>
  <h3>本组草稿</h3><div class="btns">${action('write','继续填写','PenLine','ghost mini')}${action('export','导出本组方案','Download','btn mini')}</div><details class="sources"><summary>参考材料与图片说明 ${icon('ChevronDown')}</summary><p>按原课件与初中德育和教学工作规划会议纪要中的八要素编排。本届运动会项目参考初中部竞赛规程，具体场次为教学示例。封面、接力、检录和器材为 AI 情境图。航拍布局和校服样式来自校方提供的参考图。</p><div>${[['原培训材料','https://4mbm0nbq334g9.doubao.link/app/app_17md8sggpga'],['校园全景',vr(113697963)],['校区实景','https://www.houdeschool.cn/about/show.php?id=90'],['校园环境','https://www.houdeschool.cn/environment/showimg.php?id=22'],['体育节学生实拍','https://www.houdeschool.cn/news/shownews.php?id=452'],['学生伤害事故处理办法','https://www.moe.gov.cn/jyb_xxgk/xxgk/zhengce/guizhang/202112/t20211206_585115.html']].map(([k,url])=>ext(url,k)).join(' ')}</div></details>`)
 }
 function write(){
@@ -253,6 +253,8 @@ function write(){
 let toast;
 function notify(s){$('#notice').textContent=s;$('#notice').classList.add('show');clearTimeout(toast);toast=setTimeout(()=>$('#notice').classList.remove('show'),3400)}
 const actions={
+ share:()=>show('扫码打开课件',`<div class="shareBox"><img src="${asset('share.png')}" alt="香江路校区活动方案培训二维码"><h3>各组打开「现场演练」，在第 11 页填写。</h3><p>每组选一位老师记录。草稿保存在当前浏览器，换设备前请先导出 Word。</p>
+ ${ext('https://xiaoxiao430.github.io/xiangjiang-activity-workshop/','打开公开课件')}</div>`),
  campus:()=>campus(0),place:b=>campus(+b.dataset.id),results:stageResults,
  firstLeg:()=>{leg=0;render(false)},prevLeg:()=>{leg=Math.max(0,leg-1);render(false)},nextLeg:()=>{leg=(leg+1)%20;render(false)},
  roles:()=>activityDetail('运动会分工 · 先找对交接人',[
@@ -319,7 +321,7 @@ document.addEventListener('input',e=>{
  draft.checks.forEach((_,j)=>{if(j<8&&!readyItem(j))draft.checks[j]=false});
  save()
  }
- if(data.stock!==undefined)options.material^=1<<+data.stock;
+
  
 });
 document.addEventListener('keydown',e=>{
@@ -343,3 +345,15 @@ $('#total').textContent=slides.length;
 setInterval(tick,250);
 render();
 
+
+// Only prefetch the most immediate photos after the first screen is ready.
+window.addEventListener('load', () => {
+  if (!/^https?:$/.test(location.protocol) || navigator.connection?.saveData) return;
+  const queue=['students.webp','relay-white.webp','checkin-white.webp','track.webp','pavilion.webp'];
+  for(const name of queue) {
+    if (window.offlineFiles?.['assets/'+name]) continue;
+    const img=new Image();
+    img.fetchPriority='low';
+    img.src=asset(name);
+  }
+}, {once:true});

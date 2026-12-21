@@ -1,5 +1,5 @@
 // node build.mjs [output.html] — no npm install required.
-import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -17,8 +17,17 @@ const types = {
   '.mp4': 'video/mp4', '.mp3': 'audio/mpeg',
   '.pdf': 'application/pdf', '.docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
 };
+// --web produces a self-contained first screen and copies the remaining files for Pages.
+const web = process.argv.includes('--web');
+const firstScreen = new Set(['assets/cover.webp','assets/houde.webp','assets/aerial.webp']);
 const files = {};
 function addFile(name) {
+  if (web && !firstScreen.has(name)) {
+    const dest = join(dirname(output),name);
+    mkdirSync(dirname(dest),{recursive:true});
+    if (dest !== join(root,name)) copyFileSync(join(root,name),dest);
+    return;
+  }
   const mime = types[extname(name).toLowerCase()] || 'application/octet-stream';
   files[name] = 'data:' + mime + ';base64,' + readFileSync(join(root, name)).toString('base64');
 }
@@ -43,7 +52,8 @@ const css = text('style.css')
     (_, quote, name) => 'url("' + embedded(name.trim()) + '")')
   .replace(/<\/style/gi, '<\\/style');
 const licenses = ['fflate', 'lucide'].map(name => text('vendor/LICENSE-' + name + '.txt')).join('\n\n');
-const data = JSON.stringify(files).replaceAll('<', '\\u003c');
+// The header already contains the data URI of the logo.
+const data = JSON.stringify(Object.fromEntries(Object.entries(files).filter(([key])=>key!=='assets/houde.webp'))).replaceAll('<', '\\u003c');
 const html = text('index.html')
   .replace(/(src|href)=(['"])(?:\.\/)?((?:assets|downloads)\/[^'"]+)\2/gi,
     (_, attr, quote, name) => attr + '=' + quote + embedded(name) + quote)

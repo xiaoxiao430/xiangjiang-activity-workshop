@@ -720,3 +720,8 @@ nav{gap:1.65rem;left:52.2%}
  .relayButtons .mini{padding:.46rem .8rem}
 }
 
+
+.shareRow{display:flex;align-items:center;gap:.7rem;justify-content:space-between;flex-wrap:wrap}
+.shareBox{text-align:center}
+.shareBox img{display:block;width:min(80%,46dvh);height:auto;margin:0 auto .65rem;image-rendering:pixelated}
+.shareBox p{margin:.45rem 0 .8rem}
