@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>学科活动方案 · 分享封面</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#e8edf5;font-family:"Microsoft YaHei","微软雅黑",sans-serif}
+main{height:630px;width:1200px;position:relative;color:white;overflow:hidden;isolation:isolate;background:#102b55}
+.photo{position:absolute;width:100%;height:100%;object-fit:cover;object-position:50% 40%;inset:0;z-index:-2}
+main:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 34%,#071e490d 46%,#041d49db 73%,#051c43 85%)}
+h1{font-size:88px;letter-spacing:2px;line-height:1.27;position:absolute;bottom:98px;left:0;right:0;text-align:center;white-space:nowrap}
+h1 span{color:#ffda54}
+p{position:absolute;bottom:46px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:20px;font-size:32px;letter-spacing:3px;line-height:1.3;font-weight:bold}
+p:before,p:after{content:"";width:46px;height:3px;background:#ffda54}
+small{position:absolute;left:26px;top:24px;font-size:18px;font-weight:bold;letter-spacing:1px;background:#062453a6;border-radius:6px;padding:6px 12px}
+.square{width:630px}
+.square .photo{object-position:50% 50%;height:85%}
+.square small{font-size:16px;top:16px;left:16px}
+</style>
+<main>
+<img class="photo" src="assets/relay-white.webp" alt="香江路校区迎面接力情境图">
+<small>香江路校区 · AI 情境图</small>
+<h1>学科活动<span>方案</span></h1>
+<p>用运动会讲清八大要素</p>
+</main>
+<script>if(location.hash==="#square")document.querySelector("main").className="square"</script>
+</html>

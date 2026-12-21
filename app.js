@@ -252,9 +252,44 @@ function write(){
 }
 let toast;
 function notify(s){$('#notice').textContent=s;$('#notice').classList.add('show');clearTimeout(toast);toast=setTimeout(()=>$('#notice').classList.remove('show'),3400)}
+const shareTitle = $('meta[property="og:title"]').content;
+const shareImage = $('meta[property="og:image"]').content;
+const shareUrl = new URL($('link[rel="canonical"]').href);
+shareUrl.searchParams.set('share',shareImage.match(/-v(\d+)\.jpg/)?.[1] || '1');
+const shareLink = shareUrl.href;
+function showShare(){
+ const cover = asset(shareImage.split('/').pop());
+ show('转发课件',`<div class="shareBox">
+   <section class="shareQR"><img src="${asset('share.png')}" alt="香江路校区活动方案培训二维码"><h3>扫码打开课件</h3><p>第 11 页可填写本组方案</p></section>
+   <section class="shareTools">
+    <img src="${cover}" alt="学科活动方案转发封面">
+    <h3>${esc(shareTitle)}</h3>
+    <p>转发的是公开课件，不包含本机草稿。</p>
+    <div class="btns">${action('copyUrl','复制链接','Copy','btn mini')}${typeof navigator.share==='function'?action('sendUrl','系统分享','Send','ghost mini'):''}</div>
+    <div id="copyStatus" role="status" aria-live="polite"></div>
+    <div class="shareLinks">${ext(shareLink,'打开课件')}<a href="${cover}" class="link" download="学科活动方案·转发封面.jpg">保存封面 ${icon('Download')}</a></div>
+   </section>
+ </div>`,'shareDialog')
+}
+function selectShareUrl(){
+ const status=$('#copyStatus');
+ if(!status)return;
+ status.innerHTML='<label>请选中并复制链接<input type="text" readonly></label>';
+ const input=status.querySelector('input');
+ input.value=shareLink;input.focus();input.select()
+}
+async function copyUrl(){
+ try {
+  await navigator.clipboard.writeText(shareLink);
+  if($('#copyStatus'))$('#copyStatus').textContent='课件链接已复制。';
+ }catch{selectShareUrl()}
+}
+async function sendUrl(){
+ try{await navigator.share({title:shareTitle,url:shareLink})}
+ catch(e){if(e.name!=='AbortError')selectShareUrl()}
+}
 const actions={
- share:()=>show('扫码打开课件',`<div class="shareBox"><img src="${asset('share.png')}" alt="香江路校区活动方案培训二维码"><h3>各组打开「现场演练」，在第 11 页填写。</h3><p>每组选一位老师记录。草稿保存在当前浏览器，换设备前请先导出 Word。</p>
- ${ext('https://xiaoxiao430.github.io/xiangjiang-activity-workshop/','打开公开课件')}</div>`),
+ share:showShare,copyUrl,sendUrl,
  campus:()=>campus(0),place:b=>campus(+b.dataset.id),results:stageResults,
  firstLeg:()=>{leg=0;render(false)},prevLeg:()=>{leg=Math.max(0,leg-1);render(false)},nextLeg:()=>{leg=(leg+1)%20;render(false)},
  roles:()=>activityDetail('运动会分工 · 先找对交接人',[

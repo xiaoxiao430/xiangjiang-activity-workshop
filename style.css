@@ -722,6 +722,25 @@ nav{gap:1.65rem;left:52.2%}
 
 
 .shareRow{display:flex;align-items:center;gap:.7rem;justify-content:space-between;flex-wrap:wrap}
-.shareBox{text-align:center}
-.shareBox img{display:block;width:min(80%,46dvh);height:auto;margin:0 auto .65rem;image-rendering:pixelated}
-.shareBox p{margin:.45rem 0 .8rem}
+.actions{gap:1.1rem}
+.shareDialog{width:min(94vw,54rem)}
+.shareBox{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:1.75rem}
+.shareQR{text-align:center}
+.shareQR img{display:block;width:min(100%,51dvh);height:auto;margin:auto;image-rendering:pixelated}
+.shareTools>img{width:100%;aspect-ratio:1200/630;object-fit:cover;display:block;border-radius:.6rem;margin-bottom:1rem}
+.shareBox p{margin:.3rem 0 .7rem}
+.shareLinks{display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap;margin-top:1rem;font-size:.96rem}
+.shareLinks .link{font-size:inherit}
+.shareTools .btns{flex-wrap:wrap;gap:.6rem}
+#copyStatus:not(:empty){margin-top:.6rem;color:var(--blue);font-size:.92rem}
+#copyStatus input{width:100%;min-width:0;margin-top:.35rem;padding:.5rem;border:1px solid var(--line);border-radius:.35rem}
+@media(min-width:901px) and (max-width:1200px){.actions [data-do=share] span{display:none}.actions{gap:.9rem}nav{left:51.8%;gap:1.15rem}}
+@media(max-width:680px){
+ .shareDialog .modalBody{padding:1rem 1.25rem}
+ .shareBox{display:flex;flex-direction:column-reverse;gap:1.25rem}
+ .shareTools,.shareQR{width:100%}
+ .shareTools>img{max-width:23rem;margin:0 auto .75rem}
+ .shareQR{border-top:1px solid var(--line);padding-top:.75rem}
+ .shareQR img{width:min(100%,15rem)}
+}
+@media(max-width:380px){.top .actions{gap:.45rem}.top .brand{font-size:.84rem}}
